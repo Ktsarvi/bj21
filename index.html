@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Blackjack Casino</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="table-bg">
+      <header class="header">
+        <div class="stat">
+          <span class="label">Bankroll</span
+          ><span class="value" id="bankroll">$1000</span>
+        </div>
+        <div class="stat">
+          <span class="label">Bet</span
+          ><span class="value" id="currentBet">$0</span>
+        </div>
+        <div class="stat">
+          <span class="label">Wins</span><span class="value" id="wins">0</span>
+        </div>
+        <div class="stat">
+          <span class="label">Losses</span
+          ><span class="value" id="losses">0</span>
+        </div>
+        <div class="stat">
+          <span class="label">Streak</span
+          ><span class="value" id="streak">0</span>
+        </div>
+        <button id="soundToggle" class="icon-btn" title="Toggle sound">
+          🔊
+        </button>
+        <button id="statsToggle" class="icon-btn" title="Statistics">📊</button>
+      </header>
+
+      <div class="dealer-area">
+        <div class="area-label">
+          Dealer <span id="dealerScore" class="score"></span>
+        </div>
+        <div class="cards" id="dealerCards"></div>
+      </div>
+
+      <div class="center-table">
+        <div class="message" id="message">Place your bet to begin</div>
+        <div class="deck-pile" id="deckPile"><div class="card back"></div></div>
+      </div>
+
+      <div class="player-hands" id="playerHands"></div>
+
+      <div class="controls">
+        <div class="bet-controls" id="betControls">
+          <button class="chip" data-chip="10">$10</button>
+          <button class="chip" data-chip="25">$25</button>
+          <button class="chip" data-chip="50">$50</button>
+          <button class="chip" data-chip="100">$100</button>
+          <button class="chip clear" id="clearBet">Clear</button>
+          <button class="action-btn deal" id="dealBtn">Deal</button>
+        </div>
+        <div class="action-controls" id="actionControls">
+          <button class="action-btn" id="hitBtn">Hit (H)</button>
+          <button class="action-btn" id="standBtn">Stand (S)</button>
+          <button class="action-btn" id="doubleBtn">Double (D)</button>
+          <button class="action-btn" id="splitBtn">Split (P)</button>
+          <button class="action-btn insurance" id="insuranceBtn">
+            Insurance
+          </button>
+        </div>
+      </div>
+
+      <div class="history-panel">
+        <h3>Round History</h3>
+        <ul id="historyList"></ul>
+      </div>
+
+      <div class="stats-overlay" id="statsOverlay">
+        <div class="stats-box">
+          <h2>Statistics</h2>
+          <p>Hands Played: <span id="statHands">0</span></p>
+          <p>Wins: <span id="statWins">0</span></p>
+          <p>Losses: <span id="statLosses">0</span></p>
+          <p>Pushes: <span id="statPushes">0</span></p>
+          <p>Blackjacks: <span id="statBJ">0</span></p>
+          <p>Best Streak: <span id="statBestStreak">0</span></p>
+          <button class="action-btn" id="closeStats">Close</button>
+          <button class="action-btn" id="resetGame">Reset Bankroll</button>
+        </div>
+      </div>
+
+      <div class="confetti-container" id="confetti"></div>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
